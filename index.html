@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>O'zbekiston — Viloyatlar Dashboardi</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-box">
+    <div class="loader-flag">
+      <div class="flag-blue"></div>
+      <div class="flag-white"></div>
+      <div class="flag-green"></div>
+    </div>
+    <div class="loader-title">O'zbekiston</div>
+    <div class="loader-sub">Viloyatlar Dashboardi yuklanmoqda...</div>
+    <div class="loader-progress"><div class="loader-fill" id="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- STARS BG -->
+<div id="stars"></div>
+<div id="stars2"></div>
+<div id="stars3"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="uz-flag-mini">🇺🇿</span>
+      <span>O'zbekiston</span>
+    </div>
+    <div class="nav-center">
+      <a href="#hero" class="nav-link active">Bosh sahifa</a>
+      <a href="#map-section" class="nav-link">Xarita</a>
+      <a href="#regions" class="nav-link">Viloyatlar</a>
+      <a href="#stats" class="nav-link">Statistika</a>
+      <a href="#culture" class="nav-link">Madaniyat</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-date" id="nav-date"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orbs">
+    <div class="h-orb orb-blue"></div>
+    <div class="h-orb orb-gold"></div>
+    <div class="h-orb orb-green"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge fade-in">
+      <span class="badge-star">★</span> O'rta Osiyoning Marvaridi
+    </div>
+    <h1 class="hero-title fade-in d1">
+      O'zbekiston<br/>
+      <span class="gold-text">Respublikasi</span>
+    </h1>
+    <p class="hero-desc fade-in d2">
+      14 viloyat · 1 avtonom respublika · 1 shahar
+      <br/>Aholisi 37 million+ · Maydoni 448,978 km²
+    </p>
+    <div class="hero-stats-row fade-in d3">
+      <div class="hs-item">
+        <span class="hs-num" data-count="14">0</span>
+        <span class="hs-label">Viloyat</span>
+      </div>
+      <div class="hs-div"></div>
+      <div class="hs-item">
+        <span class="hs-num" data-count="37">0</span>
+        <span class="hs-label">Mln Aholi</span>
+      </div>
+      <div class="hs-div"></div>
+      <div class="hs-item">
+        <span class="hs-num" data-count="2700">0</span>
+        <span class="hs-label">Yillik Tarix</span>
+      </div>
+      <div class="hs-div"></div>
+      <div class="hs-item">
+        <span class="hs-num" data-count="448">0</span>
+        <span class="hs-label">Ming km²</span>
+      </div>
+    </div>
+    <div class="hero-btns fade-in d4">
+      <a href="#map-section" class="btn-gold">Xaritani Ko'rish <span>→</span></a>
+      <a href="#regions" class="btn-outline">Viloyatlar <span>↓</span></a>
+    </div>
+  </div>
+  <div class="hero-emblem fade-in d3">
+    <div class="emblem-ring r1"></div>
+    <div class="emblem-ring r2"></div>
+    <div class="emblem-ring r3"></div>
+    <div class="emblem-core">
+      <div class="crescent">☽</div>
+      <div class="stars-row">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Pastga aylantiring</span>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map-section">
+  <div class="section-label-wrap">
+    <div class="section-badge">Interaktiv Xarita</div>
+    <h2 class="section-title">O'zbekiston <span class="gold-text">Xaritasi</span></h2>
+    <p class="section-desc">Viloyatni bosing — batafsil ma'lumot chiqadi</p>
+  </div>
+
+  <div class="map-dashboard">
+    <!-- SVG MAP -->
+    <div class="map-container">
+      <svg id="uzbek-map" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Qoraqalpog'iston -->
+        <g class="region" data-id="karakalpakstan" onclick="selectRegion('karakalpakstan')">
+          <path d="M 20 60 L 180 40 L 260 80 L 300 160 L 280 240 L 220 300 L 160 320 L 80 300 L 20 240 L 10 160 Z" class="region-path"/>
+          <text x="150" y="195" class="region-label">Qoraqalpog'iston</text>
+        </g>
+        <!-- Xorazm -->
+        <g class="region" data-id="khorezm" onclick="selectRegion('khorezm')">
+          <path d="M 280 240 L 340 220 L 380 260 L 360 320 L 300 340 L 240 320 L 220 300 Z" class="region-path"/>
+          <text x="300" y="288" class="region-label">Xorazm</text>
+        </g>
+        <!-- Navoiy -->
+        <g class="region" data-id="navoi" onclick="selectRegion('navoi')">
+          <path d="M 260 80 L 400 60 L 500 100 L 520 180 L 480 260 L 400 300 L 320 280 L 300 160 Z" class="region-path"/>
+          <text x="390" y="185" class="region-label">Navoiy</text>
+        </g>
+        <!-- Buxoro -->
+        <g class="region" data-id="bukhara" onclick="selectRegion('bukhara')">
+          <path d="M 300 160 L 320 280 L 360 320 L 340 380 L 260 400 L 200 380 L 160 320 L 220 300 L 280 240 Z" class="region-path"/>
+          <text x="268" y="340" class="region-label">Buxoro</text>
+        </g>
+        <!-- Qashqadaryo -->
+        <g class="region" data-id="kashkadarya" onclick="selectRegion('kashkadarya')">
+          <path d="M 360 320 L 400 300 L 480 320 L 520 380 L 500 440 L 440 460 L 380 440 L 340 380 Z" class="region-path"/>
+          <text x="428" y="388" class="region-label">Qashqadaryo</text>
+        </g>
+        <!-- Surxondaryo -->
+        <g class="region" data-id="surkhandarya" onclick="selectRegion('surkhandarya')">
+          <path d="M 440 460 L 500 440 L 560 460 L 580 520 L 540 560 L 480 570 L 430 540 L 410 500 Z" class="region-path"/>
+          <text x="495" y="510" class="region-label">Surxondaryo</text>
+        </g>
+        <!-- Samarqand -->
+        <g class="region" data-id="samarkand" onclick="selectRegion('samarkand')">
+          <path d="M 480 260 L 560 240 L 620 280 L 620 340 L 580 380 L 520 380 L 480 320 Z" class="region-path"/>
+          <text x="548" y="315" class="region-label">Samarqand</text>
+        </g>
+        <!-- Jizzax -->
+        <g class="region" data-id="jizzakh" onclick="selectRegion('jizzakh')">
+          <path d="M 520 180 L 620 160 L 680 200 L 680 260 L 620 280 L 560 240 L 480 260 Z" class="region-path"/>
+          <text x="593" y="225" class="region-label">Jizzax</text>
+        </g>
+        <!-- Sirdaryo -->
+        <g class="region" data-id="syrdarya" onclick="selectRegion('syrdarya')">
+          <path d="M 620 160 L 700 140 L 760 170 L 760 220 L 720 240 L 680 260 L 680 200 Z" class="region-path"/>
+          <text x="693" y="195" class="region-label">Sirdaryo</text>
+        </g>
+        <!-- Farg'ona -->
+        <g class="region" data-id="fergana" onclick="selectRegion('fergana')">
+          <path d="M 720 240 L 800 220 L 880 260 L 880 320 L 820 360 L 740 340 L 700 300 L 680 260 Z" class="region-path"/>
+          <text x="780" y="295" class="region-label">Farg'ona</text>
+        </g>
+        <!-- Andijon -->
+        <g class="region" data-id="andijan" onclick="selectRegion('andijan')">
+          <path d="M 800 220 L 860 200 L 900 240 L 900 300 L 880 320 L 880 260 Z" class="region-path"/>
+          <text x="860" y="260" class="region-label" style="font-size:11px">Andijon</text>
+        </g>
+        <!-- Namangan -->
+        <g class="region" data-id="namangan" onclick="selectRegion('namangan')">
+          <path d="M 700 140 L 780 100 L 860 120 L 900 160 L 900 240 L 860 200 L 800 220 L 760 170 Z" class="region-path"/>
+          <text x="800" y="170" class="region-label">Namangan</text>
+        </g>
+        <!-- Toshkent viloyati -->
+        <g class="region" data-id="tashkent_region" onclick="selectRegion('tashkent_region')">
+          <path d="M 620 100 L 700 80 L 780 100 L 760 170 L 700 140 L 620 160 Z" class="region-path"/>
+          <text x="690" y="128" class="region-label" style="font-size:11px">Toshkent vil.</text>
+        </g>
+        <!-- Toshkent shahar -->
+        <g class="region city-region" data-id="tashkent_city" onclick="selectRegion('tashkent_city')">
+          <circle cx="680" cy="138" r="16" class="region-path city-dot"/>
+          <text x="680" y="116" class="region-label" style="font-size:10px">★ Toshkent</text>
+        </g>
+        <!-- Amudaryo (Orol dengizi) marker -->
+        <g class="sea-marker">
+          <ellipse cx="130" cy="80" rx="55" ry="30" fill="rgba(100,200,255,0.12)" stroke="rgba(100,200,255,0.3)" stroke-width="1"/>
+          <text x="130" y="78" text-anchor="middle" fill="rgba(150,220,255,0.7)" font-size="10">Orol dengizi</text>
+          <text x="130" y="90" text-anchor="middle" fill="rgba(150,220,255,0.5)" font-size="8">(qurib borayotgan)</text>
+        </g>
+        <!-- Compass -->
+        <g class="compass" transform="translate(840,520)">
+          <circle cx="0" cy="0" r="28" fill="rgba(0,0,0,0.4)" stroke="rgba(200,160,60,0.5)" stroke-width="1"/>
+          <text x="0" y="-14" text-anchor="middle" fill="#c8a030" font-size="11" font-weight="bold">S</text>
+          <text x="0" y="18" text-anchor="middle" fill="rgba(200,160,60,0.5)" font-size="9">J</text>
+          <text x="-16" y="4" text-anchor="middle" fill="rgba(200,160,60,0.5)" font-size="9">G'</text>
+          <text x="16" y="4" text-anchor="middle" fill="rgba(200,160,60,0.5)" font-size="9">Sh</text>
+          <line x1="0" y1="-20" x2="0" y2="20" stroke="rgba(200,160,60,0.4)" stroke-width="0.5"/>
+          <line x1="-20" y1="0" x2="20" y2="0" stroke="rgba(200,160,60,0.4)" stroke-width="0.5"/>
+        </g>
+        <!-- Scale bar -->
+        <g transform="translate(30,560)">
+          <line x1="0" y1="0" x2="100" y2="0" stroke="rgba(200,160,60,0.6)" stroke-width="2"/>
+          <line x1="0" y1="-5" x2="0" y2="5" stroke="rgba(200,160,60,0.6)" stroke-width="1.5"/>
+          <line x1="100" y1="-5" x2="100" y2="5" stroke="rgba(200,160,60,0.6)" stroke-width="1.5"/>
+          <text x="50" y="-8" text-anchor="middle" fill="rgba(200,160,60,0.7)" font-size="9">≈ 200 km</text>
+        </g>
+      </svg>
+      <div class="map-tooltip" id="map-tooltip">Viloyatni bosing</div>
+    </div>
+
+    <!-- INFO PANEL -->
+    <div class="info-panel" id="info-panel">
+      <div class="panel-default" id="panel-default">
+        <div class="pd-icon">🗺️</div>
+        <div class="pd-title">Viloyat tanlang</div>
+        <p class="pd-desc">Xaritadagi viloyatni bosing va uning haqida batafsil ma'lumot oling</p>
+        <div class="pd-quick">
+          <div class="pq-item"><span>🏙️</span> 14 viloyat</div>
+          <div class="pq-item"><span>👥</span> 37M+ aholi</div>
+          <div class="pq-item"><span>🌾</span> Katta qishloq xo'jaligi</div>
+          <div class="pq-item"><span>🏛️</span> Qadimiy tarix</div>
+        </div>
+      </div>
+      <div class="panel-detail" id="panel-detail" style="display:none">
+        <button class="panel-close" onclick="closePanel()">✕</button>
+        <div class="panel-flag" id="panel-flag"></div>
+        <h3 class="panel-name" id="panel-name"></h3>
+        <div class="panel-subtitle" id="panel-subtitle"></div>
+        <div class="panel-stats" id="panel-stats"></div>
+        <div class="panel-section">
+          <div class="ps-label">📍 Markaz shahri</div>
+          <div class="ps-value" id="panel-center"></div>
+        </div>
+        <div class="panel-section">
+          <div class="ps-label">🏔️ Tabiiy xususiyat</div>
+          <div class="ps-value" id="panel-nature"></div>
+        </div>
+        <div class="panel-section">
+          <div class="ps-label">⭐ Mashhur joylari</div>
+          <div class="ps-value" id="panel-places"></div>
+        </div>
+        <div class="panel-section">
+          <div class="ps-label">🍽️ Milliy taomlari</div>
+          <div class="ps-value" id="panel-food"></div>
+        </div>
+        <div class="panel-tags" id="panel-tags"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS GRID -->
+<section id="regions">
+  <div class="section-label-wrap">
+    <div class="section-badge">Barcha Hududlar</div>
+    <h2 class="section-title">Viloyatlar <span class="gold-text">To'liq Ro'yxati</span></h2>
+  </div>
+  <div class="regions-grid" id="regions-grid"></div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-bg-orbs">
+    <div class="sbo sbo1"></div>
+    <div class="sbo sbo2"></div>
+  </div>
+  <div class="section-label-wrap">
+    <div class="section-badge">Statistika</div>
+    <h2 class="section-title">O'zbekiston <span class="gold-text">Raqamlarda</span></h2>
+  </div>
+  <div class="stats-main-grid">
+    <div class="big-stat reveal">
+      <div class="bs-icon">👥</div>
+      <div class="bs-num" data-count="37">0</div>
+      <div class="bs-unit">Million</div>
+      <div class="bs-label">Umumiy Aholi</div>
+    </div>
+    <div class="big-stat reveal">
+      <div class="bs-icon">🌾</div>
+      <div class="bs-num" data-count="28">0</div>
+      <div class="bs-unit">Mln tonna</div>
+      <div class="bs-label">Yillik g'alla</div>
+    </div>
+    <div class="big-stat reveal">
+      <div class="bs-icon">🏭</div>
+      <div class="bs-num" data-count="80">0</div>
+      <div class="bs-unit">Mlrd $</div>
+      <div class="bs-label">YaIM (2023)</div>
+    </div>
+    <div class="big-stat reveal">
+      <div class="bs-icon">✈️</div>
+      <div class="bs-num" data-count="6">0</div>
+      <div class="bs-unit">Mln</div>
+      <div class="bs-label">Yillik Turistlar</div>
+    </div>
+  </div>
+
+  <!-- Population bars -->
+  <div class="pop-chart">
+    <h3 class="chart-title">Viloyatlar bo'yicha Aholi (ming kishi)</h3>
+    <div class="chart-bars" id="chart-bars"></div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section id="culture">
+  <div class="section-label-wrap">
+    <div class="section-badge">Madaniyat & Meros</div>
+    <h2 class="section-title">O'zbek <span class="gold-text">Madaniyati</span></h2>
+  </div>
+  <div class="culture-grid">
+    <div class="culture-card reveal" style="--delay:0.1s">
+      <div class="cc-img">🕌</div>
+      <h3>Me'morchilik</h3>
+      <p>Registon maydoni, Bibi-Xonim masjidi, Shoh-i Zinda — UNESCO tomonidan tan olingan inshootlar</p>
+      <div class="cc-tag">UNESCO Merosi</div>
+    </div>
+    <div class="culture-card reveal" style="--delay:0.2s">
+      <div class="cc-img">🎨</div>
+      <h3>San'at & Hunarmandchilik</h3>
+      <p>Ikat to'qimachilik, kulolchilik, zardo'zlik — asrlar davomida avloddan avlodga o'tib kelgan san'at</p>
+      <div class="cc-tag">Nomoddiy Meros</div>
+    </div>
+    <div class="culture-card reveal" style="--delay:0.3s">
+      <div class="cc-img">🍽️</div>
+      <h3>Milliy Taomlar</h3>
+      <p>O'zbek oshi, somsa, lag'mon, shashlik, non — dunyo bo'ylab mashhur milliy taomlar</p>
+      <div class="cc-tag">Gastronimiya</div>
+    </div>
+    <div class="culture-card reveal" style="--delay:0.4s">
+      <div class="cc-img">🎵</div>
+      <h3>Musiqa & Raqs</h3>
+      <p>Shashmaqom, o'zbek xalq qo'shiqlari, lapar va classical musiqa an'analari</p>
+      <div class="cc-tag">Xalq San'ati</div>
+    </div>
+    <div class="culture-card reveal" style="--delay:0.5s">
+      <div class="cc-img">📚</div>
+      <h3>Ilm-Fan Merosi</h3>
+      <p>Al-Xorazmiy, Ibn Sino, Beruniy, Ulug'bek — dunyoni o'zgartirgan allomalar vatani</p>
+      <div class="cc-tag">Ilmiy Meros</div>
+    </div>
+    <div class="culture-card reveal" style="--delay:0.6s">
+      <div class="cc-img">🎪</div>
+      <h3>Bayramlar</h3>
+      <p>Navro'z, Mustaqillik kuni, Ramazon hayiti — milliy va diniy bayramlar</p>
+      <div class="cc-tag">An'analar</div>
+    </div>
+  </div>
+</section>
+
+<!-- SILK ROAD -->
+<section id="silkroad">
+  <div class="silk-inner">
+    <div class="section-badge" style="text-align:center;display:block;margin:0 auto 20px">Buyuk Ipak Yo'li</div>
+    <h2 class="section-title" style="text-align:center">O'zbekiston — <span class="gold-text">Ipak Yo'lining Yuragi</span></h2>
+    <div class="silk-timeline">
+      <div class="st-item reveal">
+        <div class="st-dot"></div>
+        <div class="st-card">
+          <div class="st-year">Mil. avv. III asr</div>
+          <h4>Ipak Yo'li boshlandi</h4>
+          <p>Xitoydan O'rta er dengizigacha cho'zilgan savdo yo'li O'zbekiston orqali o'tgan</p>
+        </div>
+      </div>
+      <div class="st-item reveal">
+        <div class="st-dot"></div>
+        <div class="st-card">
+          <div class="st-year">IX–XI asrlar</div>
+          <h4>Oltin Davr</h4>
+          <p>Samarqand va Buxoro Osiyo ilm-fani va savdosining markaziga aylandi</p>
+        </div>
+      </div>
+      <div class="st-item reveal">
+        <div class="st-dot"></div>
+        <div class="st-card">
+          <div class="st-year">XIV–XV asrlar</div>
+          <h4>Temuriylar davri</h4>
+          <p>Amir Temur va Ulug'bek davrida me'morchilik va ilm-fan gullab-yashnadi</p>
+        </div>
+      </div>
+      <div class="st-item reveal">
+        <div class="st-dot"></div>
+        <div class="st-card">
+          <div class="st-year">1991</div>
+          <h4>Mustaqillik</h4>
+          <p>O'zbekiston Respublikasi mustaqillikka erishdi va yangi davr boshlandi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">🇺🇿 O'zbekiston Viloyatlar Dashboardi</div>
+    <p class="footer-desc">O'zbekistonning barcha viloyatlari haqida interaktiv ma'lumot platformasi</p>
+    <div class="footer-links-row">
+      <a href="#hero">Bosh sahifa</a>
+      <a href="#map-section">Xarita</a>
+      <a href="#regions">Viloyatlar</a>
+      <a href="#stats">Statistika</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 O'zbekiston Dashboard</span>
+      <span>O'zbekiston 🇺🇿 bilan qilingan</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
